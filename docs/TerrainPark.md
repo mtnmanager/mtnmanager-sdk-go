@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Slug** | **string** | URL-friendly name of the terrain park. | 
 **Number** | Pointer to **NullableInt32** | Optional terrain park number. | [optional] 
 **Status** | [**TerrainParkStatus**](TerrainParkStatus.md) | Current operational status (open, closed, on_hold, or unknown). | 
-**LastGroomed** | Pointer to **NullableTime** | When the terrain park was last groomed.  &#x60;null&#x60; if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), or if the terrain park grooming feature  is disabled. | [optional] 
+**LastGroomed** | Pointer to **NullableTime** | When the terrain park was last groomed.  &#x60;null&#x60; if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), if the terrain park is closed, or if  the terrain park grooming feature is disabled. | [optional] 
 **GroomedToday** | **bool** | Whether the terrain park has been groomed since the resort last closed  (or, for a resort with no operating hours set, within the last 24 hours). | 
 **SnowSinceGroomedCm** | Pointer to **NullableInt32** | New snow (cm) reported since &#x60;last_groomed&#x60;. Absent unless the park  was groomed within the last 24 hours and the resort keeps a snow report. | [optional] 
 **SnowSinceGroomedIn** | Pointer to **NullableInt32** | New snow (inches) reported since &#x60;last_groomed&#x60;; see  &#x60;snow_since_groomed_cm&#x60;. | [optional] 

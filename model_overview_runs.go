@@ -25,7 +25,7 @@ var _ MappedNullable = &OverviewRuns{}
 type OverviewRuns struct {
 	// Number of runs currently open.  Not included if the runs status feature is disabled.
 	Open NullableInt64 `json:"open,omitempty"`
-	// Number of runs groomed since the resort last closed (see `groomed_today`).  Not included if the runs grooming feature is disabled.
+	// Number of runs groomed since the resort last closed (see `groomed_today`).  Closed runs are not counted.  Not included if the runs grooming feature is disabled.
 	Groomed NullableInt64 `json:"groomed,omitempty"`
 	// Total number of runs at the resort.
 	Total int64 `json:"total"`
@@ -33,7 +33,7 @@ type OverviewRuns struct {
 	OpenAcres NullableInt64 `json:"open_acres,omitempty"`
 	// Total acres of all runs.  Not included if acres are not tracked.
 	TotalAcres NullableInt64 `json:"total_acres,omitempty"`
-	// When the most recent update to run status was made.
+	// When the most recent update to run status or grooming was made: the  latest of the runs' own updates and their `last_groomed`.
 	UpdatedAt time.Time `json:"updated_at"`
 }
 

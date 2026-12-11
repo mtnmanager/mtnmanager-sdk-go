@@ -2875,7 +2875,6 @@ components:
             opens_at: opens_at
             closes_at: closes_at
             closure_reason: ""
-            special_event: special_event
             amenities:
             - uuid: uuid
               name: name
@@ -2893,7 +2892,6 @@ components:
             opens_at: opens_at
             closes_at: closes_at
             closure_reason: ""
-            special_event: special_event
             amenities:
             - uuid: uuid
               name: name
@@ -3308,6 +3306,7 @@ components:
         groomed:
           description: |-
             Number of runs groomed since the resort last closed (see `groomed_today`).
+             Closed runs are not counted.
              Not included if the runs grooming feature is disabled.
           format: int64
           nullable: true
@@ -3331,7 +3330,9 @@ components:
           nullable: true
           type: integer
         updated_at:
-          description: When the most recent update to run status was made.
+          description: |-
+            When the most recent update to run status or grooming was made: the
+             latest of the runs' own updates and their `last_groomed`.
           format: date-time
           type: string
       required:
@@ -3393,7 +3394,7 @@ components:
         groomed:
           description: |-
             Number of terrain parks groomed since the resort last closed (see
-             `groomed_today`).
+             `groomed_today`). Closed terrain parks are not counted.
              Not included if the terrain park grooming feature is disabled.
           format: int64
           nullable: true
@@ -3403,7 +3404,9 @@ components:
           format: int64
           type: integer
         updated_at:
-          description: When the most recent update to terrain park status was made.
+          description: |-
+            When the most recent update to terrain park status or grooming was
+             made: the latest of the parks' own updates and their `last_groomed`.
           format: date-time
           type: string
       required:
@@ -3700,14 +3703,14 @@ components:
           type: integer
         opens_at:
           description: |-
-            Today's scheduled opening time in 24-hour format (HH:MM), in resort's local timezone.
-             `null` if the lift has no scheduled hours for today.
+            Today's opening time in 24-hour format (HH:MM), in the resort's local timezone.
+             Omitted when the lift has no schedule, or isn't scheduled to open today.
           nullable: true
           type: string
         closes_at:
           description: |-
-            Today's scheduled closing time in 24-hour format (HH:MM), in resort's local timezone.
-             `null` if the lift has no scheduled hours for today.
+            Today's closing time in 24-hour format (HH:MM), in the resort's local timezone.
+             Omitted when the lift has no schedule, or isn't scheduled to open today.
           nullable: true
           type: string
         area_uuid:
@@ -3853,7 +3856,8 @@ components:
           description: |-
             When the run was last groomed.
              `null` if not groomed this season (since the snow year began: Aug 1, or
-             Jan 1 in the southern hemisphere), or if the runs grooming feature is disabled.
+             Jan 1 in the southern hemisphere), if the run is closed, or if the runs
+             grooming feature is disabled.
           format: date-time
           nullable: true
           type: string
@@ -4065,8 +4069,8 @@ components:
           description: |-
             When the terrain park was last groomed.
              `null` if not groomed this season (since the snow year began: Aug 1, or
-             Jan 1 in the southern hemisphere), or if the terrain park grooming feature
-             is disabled.
+             Jan 1 in the southern hemisphere), if the terrain park is closed, or if
+             the terrain park grooming feature is disabled.
           format: date-time
           nullable: true
           type: string
@@ -4499,7 +4503,6 @@ components:
           opens_at: opens_at
           closes_at: closes_at
           closure_reason: ""
-          special_event: special_event
           amenities:
           - uuid: uuid
             name: name
@@ -4517,7 +4520,6 @@ components:
           opens_at: opens_at
           closes_at: closes_at
           closure_reason: ""
-          special_event: special_event
           amenities:
           - uuid: uuid
             name: name
@@ -4708,7 +4710,6 @@ components:
         opens_at: opens_at
         closes_at: closes_at
         closure_reason: ""
-        special_event: special_event
         amenities:
         - uuid: uuid
           name: name
@@ -4751,10 +4752,6 @@ components:
           - $ref: "#/components/schemas/ClosureReason"
           description: Optional reason code for closure.
           nullable: true
-        special_event:
-          description: Special event for this day.
-          nullable: true
-          type: string
         amenities:
           description: Per-amenity hours for this day. Only included when amenity
             hours are configured.

@@ -33,7 +33,7 @@ type TerrainPark struct {
 	Number NullableInt32 `json:"number,omitempty"`
 	// Current operational status (open, closed, on_hold, or unknown).
 	Status TerrainParkStatus `json:"status"`
-	// When the terrain park was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), or if the terrain park grooming feature  is disabled.
+	// When the terrain park was last groomed.  `null` if not groomed this season (since the snow year began: Aug 1, or  Jan 1 in the southern hemisphere), if the terrain park is closed, or if  the terrain park grooming feature is disabled.
 	LastGroomed NullableTime `json:"last_groomed,omitempty"`
 	// Whether the terrain park has been groomed since the resort last closed  (or, for a resort with no operating hours set, within the last 24 hours).
 	GroomedToday bool `json:"groomed_today"`

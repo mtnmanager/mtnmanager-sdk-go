@@ -34,8 +34,6 @@ type CalendarDay struct {
 	ClosesAt NullableString `json:"closes_at,omitempty" validate:"regexp=^([01]\\d|2[0-3]):[0-5]\\d$"`
 	// Optional reason code for closure.
 	ClosureReason NullableClosureReason `json:"closure_reason,omitempty"`
-	// Special event for this day.
-	SpecialEvent NullableString `json:"special_event,omitempty"`
 	// Per-amenity hours for this day. Only included when amenity hours are configured.
 	Amenities []AmenityCalendarEntry `json:"amenities,omitempty"`
 }
@@ -260,48 +258,6 @@ func (o *CalendarDay) UnsetClosureReason() {
 	o.ClosureReason.Unset()
 }
 
-// GetSpecialEvent returns the SpecialEvent field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CalendarDay) GetSpecialEvent() string {
-	if o == nil || IsNil(o.SpecialEvent.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.SpecialEvent.Get()
-}
-
-// GetSpecialEventOk returns a tuple with the SpecialEvent field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CalendarDay) GetSpecialEventOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.SpecialEvent.Get(), o.SpecialEvent.IsSet()
-}
-
-// HasSpecialEvent returns a boolean if a field has been set.
-func (o *CalendarDay) HasSpecialEvent() bool {
-	if o != nil && o.SpecialEvent.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSpecialEvent gets a reference to the given NullableString and assigns it to the SpecialEvent field.
-func (o *CalendarDay) SetSpecialEvent(v string) {
-	o.SpecialEvent.Set(&v)
-}
-// SetSpecialEventNil sets the value for SpecialEvent to be an explicit nil
-func (o *CalendarDay) SetSpecialEventNil() {
-	o.SpecialEvent.Set(nil)
-}
-
-// UnsetSpecialEvent ensures that no value is present for SpecialEvent, not even an explicit nil
-func (o *CalendarDay) UnsetSpecialEvent() {
-	o.SpecialEvent.Unset()
-}
-
 // GetAmenities returns the Amenities field value if set, zero value otherwise.
 func (o *CalendarDay) GetAmenities() []AmenityCalendarEntry {
 	if o == nil || IsNil(o.Amenities) {
@@ -355,9 +311,6 @@ func (o CalendarDay) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ClosureReason.IsSet() {
 		toSerialize["closure_reason"] = o.ClosureReason.Get()
-	}
-	if o.SpecialEvent.IsSet() {
-		toSerialize["special_event"] = o.SpecialEvent.Get()
 	}
 	if !IsNil(o.Amenities) {
 		toSerialize["amenities"] = o.Amenities

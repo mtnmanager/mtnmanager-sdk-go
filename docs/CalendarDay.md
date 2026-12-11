@@ -10,7 +10,6 @@ Name | Type | Description | Notes
 **OpensAt** | Pointer to **NullableString** | Opening time in 24-hour format (HH:MM), in resort&#39;s local timezone.  &#x60;null&#x60; if closed on this day. | [optional] 
 **ClosesAt** | Pointer to **NullableString** | Closing time in 24-hour format (HH:MM), in resort&#39;s local timezone.  &#x60;null&#x60; if closed on this day. | [optional] 
 **ClosureReason** | Pointer to [**NullableClosureReason**](ClosureReason.md) | Optional reason code for closure. | [optional] 
-**SpecialEvent** | Pointer to **NullableString** | Special event for this day. | [optional] 
 **Amenities** | Pointer to [**[]AmenityCalendarEntry**](AmenityCalendarEntry.md) | Per-amenity hours for this day. Only included when amenity hours are configured. | [optional] 
 
 ## Methods
@@ -197,41 +196,6 @@ HasClosureReason returns a boolean if a field has been set.
 `func (o *CalendarDay) UnsetClosureReason()`
 
 UnsetClosureReason ensures that no value is present for ClosureReason, not even an explicit nil
-### GetSpecialEvent
-
-`func (o *CalendarDay) GetSpecialEvent() string`
-
-GetSpecialEvent returns the SpecialEvent field if non-nil, zero value otherwise.
-
-### GetSpecialEventOk
-
-`func (o *CalendarDay) GetSpecialEventOk() (*string, bool)`
-
-GetSpecialEventOk returns a tuple with the SpecialEvent field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSpecialEvent
-
-`func (o *CalendarDay) SetSpecialEvent(v string)`
-
-SetSpecialEvent sets SpecialEvent field to given value.
-
-### HasSpecialEvent
-
-`func (o *CalendarDay) HasSpecialEvent() bool`
-
-HasSpecialEvent returns a boolean if a field has been set.
-
-### SetSpecialEventNil
-
-`func (o *CalendarDay) SetSpecialEventNil(b bool)`
-
- SetSpecialEventNil sets the value for SpecialEvent to be an explicit nil
-
-### UnsetSpecialEvent
-`func (o *CalendarDay) UnsetSpecialEvent()`
-
-UnsetSpecialEvent ensures that no value is present for SpecialEvent, not even an explicit nil
 ### GetAmenities
 
 `func (o *CalendarDay) GetAmenities() []AmenityCalendarEntry`

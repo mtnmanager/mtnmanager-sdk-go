@@ -55,9 +55,9 @@ type Lift struct {
 	Status LiftStatus `json:"status"`
 	// Current estimated wait time in minutes, if available.  Always `null` when the lift is closed.
 	WaitTimeMinutes NullableInt64 `json:"wait_time_minutes,omitempty"`
-	// Today's scheduled opening time in 24-hour format (HH:MM), in resort's local timezone.  `null` if the lift has no scheduled hours for today.
+	// Today's opening time in 24-hour format (HH:MM), in the resort's local timezone.  Omitted when the lift has no schedule, or isn't scheduled to open today.
 	OpensAt NullableString `json:"opens_at,omitempty"`
-	// Today's scheduled closing time in 24-hour format (HH:MM), in resort's local timezone.  `null` if the lift has no scheduled hours for today.
+	// Today's closing time in 24-hour format (HH:MM), in the resort's local timezone.  Omitted when the lift has no schedule, or isn't scheduled to open today.
 	ClosesAt NullableString `json:"closes_at,omitempty"`
 	// UUID of the area this lift belongs to, if assigned.
 	AreaUuid NullableString `json:"area_uuid,omitempty"`
