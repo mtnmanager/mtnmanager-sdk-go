@@ -36,6 +36,8 @@ type CalendarDay struct {
 	ClosureReason NullableClosureReason `json:"closure_reason,omitempty"`
 	// Per-amenity hours for this day. Only included when amenity hours are configured.
 	Amenities []AmenityCalendarEntry `json:"amenities,omitempty"`
+	// Per-lift hours for this day. Only included when lift hours are configured.
+	Lifts []LiftCalendarEntry `json:"lifts,omitempty"`
 }
 
 type _CalendarDay CalendarDay
@@ -290,6 +292,38 @@ func (o *CalendarDay) SetAmenities(v []AmenityCalendarEntry) {
 	o.Amenities = v
 }
 
+// GetLifts returns the Lifts field value if set, zero value otherwise.
+func (o *CalendarDay) GetLifts() []LiftCalendarEntry {
+	if o == nil || IsNil(o.Lifts) {
+		var ret []LiftCalendarEntry
+		return ret
+	}
+	return o.Lifts
+}
+
+// GetLiftsOk returns a tuple with the Lifts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CalendarDay) GetLiftsOk() ([]LiftCalendarEntry, bool) {
+	if o == nil || IsNil(o.Lifts) {
+		return nil, false
+	}
+	return o.Lifts, true
+}
+
+// HasLifts returns a boolean if a field has been set.
+func (o *CalendarDay) HasLifts() bool {
+	if o != nil && !IsNil(o.Lifts) {
+		return true
+	}
+
+	return false
+}
+
+// SetLifts gets a reference to the given []LiftCalendarEntry and assigns it to the Lifts field.
+func (o *CalendarDay) SetLifts(v []LiftCalendarEntry) {
+	o.Lifts = v
+}
+
 func (o CalendarDay) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -314,6 +348,9 @@ func (o CalendarDay) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Amenities) {
 		toSerialize["amenities"] = o.Amenities
+	}
+	if !IsNil(o.Lifts) {
+		toSerialize["lifts"] = o.Lifts
 	}
 	return toSerialize, nil
 }

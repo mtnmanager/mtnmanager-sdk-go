@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Schedules** | [**[]Schedule**](Schedule.md) | Recurring operating schedules currently in effect or upcoming.  Excludes single-day overrides and past schedules. | 
 **CalendarDays** | [**[]CalendarDay**](CalendarDay.md) | List of all days the resort is open (or a closure override).  Ordered chronologically, spanning from the earliest scheduled date  to the latest scheduled date in the currently defined operating hours. | 
 **AmenitySchedules** | Pointer to [**[]AmenitySchedule**](AmenitySchedule.md) | Per-amenity operating schedules. Only included when amenity hours are configured. | [optional] 
+**LiftSchedules** | Pointer to [**[]LiftSchedule**](LiftSchedule.md) | Per-lift operating schedules, in lift number order. Only included when  lift hours are configured. | [optional] 
 
 ## Methods
 
@@ -91,6 +92,31 @@ SetAmenitySchedules sets AmenitySchedules field to given value.
 `func (o *OperatingHours) HasAmenitySchedules() bool`
 
 HasAmenitySchedules returns a boolean if a field has been set.
+
+### GetLiftSchedules
+
+`func (o *OperatingHours) GetLiftSchedules() []LiftSchedule`
+
+GetLiftSchedules returns the LiftSchedules field if non-nil, zero value otherwise.
+
+### GetLiftSchedulesOk
+
+`func (o *OperatingHours) GetLiftSchedulesOk() (*[]LiftSchedule, bool)`
+
+GetLiftSchedulesOk returns a tuple with the LiftSchedules field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLiftSchedules
+
+`func (o *OperatingHours) SetLiftSchedules(v []LiftSchedule)`
+
+SetLiftSchedules sets LiftSchedules field to given value.
+
+### HasLiftSchedules
+
+`func (o *OperatingHours) HasLiftSchedules() bool`
+
+HasLiftSchedules returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

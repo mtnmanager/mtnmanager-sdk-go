@@ -254,10 +254,34 @@ paths:
                       category: tubing
                       opens_at: 10:00
                       closes_at: 16:00
+                    lifts:
+                    - uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+                      name: Bonanza Quad
+                      number: 3
+                      lift_type: quad
+                      opens_at: 09:00
+                      closes_at: 15:30
                   amenity_schedules:
                   - uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
                     name: Tube Park
                     category: tubing
+                    schedules:
+                    - days_string: Saturday & Sunday
+                      days_of_week:
+                      - Sunday
+                      - Saturday
+                      time_string: 9:00 AM to 4:00 PM
+                      opens_at: 09:00
+                      closes_at: 16:00
+                      in_effect: true
+                      effective_string: "November 1, 2024 to April 15, 2025"
+                      effective_from: 2024-11-01
+                      effective_to: 2025-04-15
+                  lift_schedules:
+                  - uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+                    name: Bonanza Quad
+                    number: 3
+                    lift_type: quad
                     schedules:
                     - days_string: Saturday & Sunday
                       days_of_week:
@@ -971,10 +995,34 @@ paths:
                     category: tubing
                     opens_at: 10:00
                     closes_at: 16:00
+                  lifts:
+                  - uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+                    name: Bonanza Quad
+                    number: 3
+                    lift_type: quad
+                    opens_at: 09:00
+                    closes_at: 15:30
                 amenity_schedules:
                 - uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
                   name: Tube Park
                   category: tubing
+                  schedules:
+                  - days_string: Saturday & Sunday
+                    days_of_week:
+                    - Sunday
+                    - Saturday
+                    time_string: 9:00 AM to 4:00 PM
+                    opens_at: 09:00
+                    closes_at: 16:00
+                    in_effect: true
+                    effective_string: "November 1, 2024 to April 15, 2025"
+                    effective_from: 2024-11-01
+                    effective_to: 2025-04-15
+                lift_schedules:
+                - uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+                  name: Bonanza Quad
+                  number: 3
+                  lift_type: quad
                   schedules:
                   - days_string: Saturday & Sunday
                     days_of_week:
@@ -1673,12 +1721,19 @@ paths:
                 description: Mid-mountain lodge with full-service restaurant and bar.
                 category: lodge
                 website: https://example.com/summit-lodge
+                booking_url: https://book.example.com/summit-lodge?arrive=(CHECKINYEAR)-(CHECKINMONTH)-(CHECKINDAY)&nights=(LENGTH)&adults=(NUM-ADULTS)&children=(NUM-CHILDREN)
                 status: open
                 has_operating_hours: true
                 opens_at: 09:00
                 closes_at: 16:00
                 schedules: []
+                logo_url: https://powder-mountain.mtnmanager.net/_mtn/asset/amenity-logo/7c9e6679-7425-40de-944b-e07fc1f90ae7/0f8fad5b-d9cb-469f-a165-70867728950e.png
                 images: []
+                menus:
+                - uuid: 550e8400-e29b-41d4-a716-446655440000
+                  name: Lunch
+                  kind: structured
+                  pdf_url: null
               schema:
                 $ref: "#/components/schemas/AmenitiesResponse"
           description: List of all configured amenities at the resort
@@ -1743,6 +1798,145 @@ paths:
 
           do {
               let data = try await MtnManagerAPI.getAmenities(apiConfiguration: config)
+              print(data)
+          } catch {
+              print("Error: \(error)")
+          }
+  /api/v1/report/amenities/menus:
+    get:
+      operationId: getMenus
+      parameters:
+      - description: "Preferred language and optional region for human-readable strings\
+          \ in the response (e.g. operating hours summaries, weather conditions).\
+          \ Supports `en`, `fr`, `de`, `it`, and `es`, with optional region tags such\
+          \ as `fr-CA` or `de-CH`. Defaults to English when omitted or unsupported."
+        example: fr-CA
+        explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+              - uuid: 550e8400-e29b-41d4-a716-446655440000
+                amenity_uuid: 550e8400-e29b-41d4-a716-446655440000
+                amenity_slug: summit-lodge
+                amenity_name: Summit Lodge
+                kind: structured
+                language: en
+                languages:
+                - en
+                - fr
+                name: Lunch
+                description: Served daily from 11 a.m.
+                currency: USD
+                availability:
+                - days:
+                  - 0
+                  - 1
+                  - 2
+                  - 3
+                  - 4
+                  - 5
+                  - 6
+                  start: 11:00
+                  end: 15:00
+                valid_from: null
+                valid_until: null
+                sections:
+                - uuid: 550e8400-e29b-41d4-a716-446655440000
+                  name: Mains
+                  description: ""
+                  items:
+                  - uuid: 550e8400-e29b-41d4-a716-446655440000
+                    name: Bison burger
+                    description: "Cheddar, caramelized onions, brioche bun."
+                    price: 1850
+                    variants: []
+                    dietary: []
+                    dietary_options:
+                    - vegetarian
+                    allergens:
+                    - gluten
+                    - milk
+                    - eggs
+                    labels:
+                    - Local
+                    image_url: null
+                    featured: true
+                    sold_out: false
+                pdf: null
+              schema:
+                $ref: "#/components/schemas/MenusResponse"
+          description: |-
+            The resort's published menus that are in season, by amenity (in the
+             amenities' order) then each amenity's own menu order.
+        "403":
+          description: Endpoint not available for this resort. Feature may be disabled.
+        "404":
+          description: Resort not found.
+        "429":
+          description: "Too many requests, temporarily rate limited."
+        "500":
+          description: An unexpected server error occurred.
+        "503":
+          description: Service temporarily unavailable.
+      summary: Get menus
+      tags:
+      - MtnManager
+      x-codeSamples:
+      - lang: typescript
+        label: TypeScript
+        source: "import { MtnManagerApi, Configuration } from \"@mtnmanager/sdk\"\
+          ;\n\nconst api = new MtnManagerApi(\n\tnew Configuration({\n\t\tbasePath:\
+          \ \"https://your-resort.mtnmanager.com\",\n\t})\n);\n\ntry {\n    const\
+          \ data = await api.getMenus();\n    console.log(data);\n} catch (error)\
+          \ {\n    console.error(error);\n}"
+      - lang: go
+        label: Go
+        source: "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\tmtnmanager\
+          \ \"github.com/mtnmanager/mtnmanager-sdk-go\"\n)\n\nfunc main() {\n\tconfiguration\
+          \ := mtnmanager.NewConfiguration()\n\tconfiguration.Servers = mtnmanager.ServerConfigurations{\n\
+          \t\t{URL: \"https://your-resort.mtnmanager.com\"},\n\t}\n\tclient := mtnmanager.NewAPIClient(configuration)\n\
+          \n\tdata, _, err := client.MtnManagerAPI.GetMenus(context.Background()).Execute()\n\
+          \tif err != nil {\n\t\tpanic(err)\n\t}\n\tfmt.Printf(\"%+v\\n\", data)\n\
+          }"
+      - lang: php
+        label: PHP
+        source: |-
+          <?php
+          require_once(__DIR__ . '/vendor/autoload.php');
+
+          $config = MtnManager\Configuration::getDefaultConfiguration()
+              ->setHost('https://your-resort.mtnmanager.com');
+
+          $apiInstance = new MtnManager\Api\MtnManagerApi(
+              new GuzzleHttp\Client(),
+              $config
+          );
+
+          try {
+              $result = $apiInstance->getMenus();
+              print_r($result);
+          } catch (Exception $e) {
+              echo 'Exception: ', $e->getMessage(), PHP_EOL;
+          }
+      - lang: swift
+        label: Swift
+        source: |-
+          import MtnManagerSDK
+
+          let config = MtnManagerSDKAPIConfiguration(
+              basePath: "https://your-resort.mtnmanager.com"
+          )
+
+          do {
+              let data = try await MtnManagerAPI.getMenus(apiConfiguration: config)
               print(data)
           } catch {
               print("Error: \(error)")
@@ -2330,10 +2524,34 @@ paths:
                       category: tubing
                       opens_at: 10:00
                       closes_at: 16:00
+                    lifts:
+                    - uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+                      name: Bonanza Quad
+                      number: 3
+                      lift_type: quad
+                      opens_at: 09:00
+                      closes_at: 15:30
                   amenity_schedules:
                   - uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890
                     name: Tube Park
                     category: tubing
+                    schedules:
+                    - days_string: Saturday & Sunday
+                      days_of_week:
+                      - Sunday
+                      - Saturday
+                      time_string: 9:00 AM to 4:00 PM
+                      opens_at: 09:00
+                      closes_at: 16:00
+                      in_effect: true
+                      effective_string: "November 1, 2024 to April 15, 2025"
+                      effective_from: 2024-11-01
+                      effective_to: 2025-04-15
+                  lift_schedules:
+                  - uuid: b2c3d4e5-f6a7-8901-bcde-f12345678901
+                    name: Bonanza Quad
+                    number: 3
+                    lift_type: quad
                     schedules:
                     - days_string: Saturday & Sunday
                       days_of_week:
@@ -2354,12 +2572,19 @@ paths:
                     bar.
                   category: lodge
                   website: https://example.com/summit-lodge
+                  booking_url: https://book.example.com/summit-lodge?arrive=(CHECKINYEAR)-(CHECKINMONTH)-(CHECKINDAY)&nights=(LENGTH)&adults=(NUM-ADULTS)&children=(NUM-CHILDREN)
                   status: open
                   has_operating_hours: true
                   opens_at: 09:00
                   closes_at: 16:00
                   schedules: []
+                  logo_url: https://powder-mountain.mtnmanager.net/_mtn/asset/amenity-logo/7c9e6679-7425-40de-944b-e07fc1f90ae7/0f8fad5b-d9cb-469f-a165-70867728950e.png
                   images: []
+                  menus:
+                  - uuid: 550e8400-e29b-41d4-a716-446655440000
+                    name: Lunch
+                    kind: structured
+                    pdf_url: null
                 trail_maps:
                 - uuid: 550e8400-e29b-41d4-a716-446655440000
                   name: Winter Trail Map
@@ -2449,6 +2674,142 @@ paths:
 
           do {
               let data = try await MtnManagerAPI.getAppReport(apiConfiguration: config)
+              print(data)
+          } catch {
+              print("Error: \(error)")
+          }
+      x-internal: true
+  /api/v1/report/app/content:
+    get:
+      operationId: getAppContent
+      parameters:
+      - description: "Preferred language and optional region for human-readable strings\
+          \ in the response (e.g. operating hours summaries, weather conditions).\
+          \ Supports `en`, `fr`, `de`, `it`, and `es`, with optional region tags such\
+          \ as `fr-CA` or `de-CH`. Defaults to English when omitted or unsupported."
+        example: fr-CA
+        explode: false
+        in: header
+        name: Accept-Language
+        required: false
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                site_url: https://www.example.com
+                language: en
+                timezone: America/Denver
+                news:
+                - id: "42"
+                  title: Opening day is Saturday
+                  url: https://www.example.com/news/opening-day
+                  published_at: 2026-11-20T15:00:00+00:00
+                  updated_at: 2026-11-20T15:10:00+00:00
+                  author: Mountain Operations
+                  excerpt: Lifts start spinning at 9am.
+                  image:
+                    url: https://www.example.com/api/media/file/opening-day.webp
+                    alt: The summit lift on opening morning
+                    width: 2400
+                    height: 1600
+                    variants:
+                    - url: https://www.example.com/api/media/file/opening-day-960.webp
+                      width: 960
+                      height: 640
+                  body_markdown: |-
+                    ## Lifts
+
+                    The summit and village lifts open at **9am**.
+                events:
+                - id: "7"
+                  title: Taco Tuesdays
+                  url: https://www.example.com/events/taco-tuesdays
+                  updated_at: 2026-11-01T12:00:00+00:00
+                  category: food
+                  all_day: false
+                  repeats: true
+                  starts_at: 2026-12-16T00:00:00+00:00
+                  ends_at: 2026-12-16T03:00:00+00:00
+                  dates:
+                  - starts_at: 2026-12-16T00:00:00+00:00
+                    ends_at: 2026-12-16T03:00:00+00:00
+                  - starts_at: 2026-12-23T00:00:00+00:00
+                    ends_at: 2026-12-23T03:00:00+00:00
+                  location: Summit Lodge
+                  summary: $2 tacos every Tuesday night.
+                  image: null
+                  link:
+                    label: See the menu
+                    url: https://www.example.com/dining
+                  body_markdown: Every Tuesday from 5pm.
+              schema:
+                $ref: "#/components/schemas/AppContent"
+          description: ""
+        "403":
+          description: Endpoint not available for this resort. Feature may be disabled.
+        "404":
+          description: Resort not found.
+        "429":
+          description: "Too many requests, temporarily rate limited."
+        "500":
+          description: An unexpected server error occurred.
+        "503":
+          description: Service temporarily unavailable.
+      summary: Get app content
+      tags:
+      - MtnManager
+      x-codeSamples:
+      - lang: typescript
+        label: TypeScript
+        source: "import { MtnManagerApi, Configuration } from \"@mtnmanager/sdk\"\
+          ;\n\nconst api = new MtnManagerApi(\n\tnew Configuration({\n\t\tbasePath:\
+          \ \"https://your-resort.mtnmanager.com\",\n\t})\n);\n\ntry {\n    const\
+          \ data = await api.getAppContent();\n    console.log(data);\n} catch (error)\
+          \ {\n    console.error(error);\n}"
+      - lang: go
+        label: Go
+        source: "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\tmtnmanager\
+          \ \"github.com/mtnmanager/mtnmanager-sdk-go\"\n)\n\nfunc main() {\n\tconfiguration\
+          \ := mtnmanager.NewConfiguration()\n\tconfiguration.Servers = mtnmanager.ServerConfigurations{\n\
+          \t\t{URL: \"https://your-resort.mtnmanager.com\"},\n\t}\n\tclient := mtnmanager.NewAPIClient(configuration)\n\
+          \n\tdata, _, err := client.MtnManagerAPI.GetAppContent(context.Background()).Execute()\n\
+          \tif err != nil {\n\t\tpanic(err)\n\t}\n\tfmt.Printf(\"%+v\\n\", data)\n\
+          }"
+      - lang: php
+        label: PHP
+        source: |-
+          <?php
+          require_once(__DIR__ . '/vendor/autoload.php');
+
+          $config = MtnManager\Configuration::getDefaultConfiguration()
+              ->setHost('https://your-resort.mtnmanager.com');
+
+          $apiInstance = new MtnManager\Api\MtnManagerApi(
+              new GuzzleHttp\Client(),
+              $config
+          );
+
+          try {
+              $result = $apiInstance->getAppContent();
+              print_r($result);
+          } catch (Exception $e) {
+              echo 'Exception: ', $e->getMessage(), PHP_EOL;
+          }
+      - lang: swift
+        label: Swift
+        source: |-
+          import MtnManagerSDK
+
+          let config = MtnManagerSDKAPIConfiguration(
+              basePath: "https://your-resort.mtnmanager.com"
+          )
+
+          do {
+              let data = try await MtnManagerAPI.getAppContent(apiConfiguration: config)
               print(data)
           } catch {
               print("Error: \(error)")
@@ -2886,6 +3247,19 @@ components:
               category: ""
               opens_at: opens_at
               closes_at: closes_at
+            lifts:
+            - uuid: uuid
+              name: name
+              number: 6
+              lift_type: ""
+              opens_at: opens_at
+              closes_at: closes_at
+            - uuid: uuid
+              name: name
+              number: 6
+              lift_type: ""
+              opens_at: opens_at
+              closes_at: closes_at
           - date: 2000-01-23
             day_of_week: ""
             is_open: true
@@ -2901,6 +3275,19 @@ components:
             - uuid: uuid
               name: name
               category: ""
+              opens_at: opens_at
+              closes_at: closes_at
+            lifts:
+            - uuid: uuid
+              name: name
+              number: 6
+              lift_type: ""
+              opens_at: opens_at
+              closes_at: closes_at
+            - uuid: uuid
+              name: name
+              number: 6
+              lift_type: ""
               opens_at: opens_at
               closes_at: closes_at
           amenity_schedules:
@@ -2933,6 +3320,61 @@ components:
           - uuid: uuid
             name: name
             category: ""
+            schedules:
+            - days_string: days_string
+              days_of_week:
+              - Sunday
+              - Sunday
+              time_string: time_string
+              opens_at: opens_at
+              closes_at: closes_at
+              in_effect: true
+              effective_string: effective_string
+              effective_from: 2000-01-23
+              effective_to: 2000-01-23
+            - days_string: days_string
+              days_of_week:
+              - Sunday
+              - Sunday
+              time_string: time_string
+              opens_at: opens_at
+              closes_at: closes_at
+              in_effect: true
+              effective_string: effective_string
+              effective_from: 2000-01-23
+              effective_to: 2000-01-23
+          lift_schedules:
+          - uuid: uuid
+            name: name
+            number: 3
+            lift_type: ""
+            schedules:
+            - days_string: days_string
+              days_of_week:
+              - Sunday
+              - Sunday
+              time_string: time_string
+              opens_at: opens_at
+              closes_at: closes_at
+              in_effect: true
+              effective_string: effective_string
+              effective_from: 2000-01-23
+              effective_to: 2000-01-23
+            - days_string: days_string
+              days_of_week:
+              - Sunday
+              - Sunday
+              time_string: time_string
+              opens_at: opens_at
+              closes_at: closes_at
+              in_effect: true
+              effective_string: effective_string
+              effective_from: 2000-01-23
+              effective_to: 2000-01-23
+          - uuid: uuid
+            name: name
+            number: 3
+            lift_type: ""
             schedules:
             - days_string: days_string
               days_of_week:
@@ -4514,6 +4956,19 @@ components:
             category: ""
             opens_at: opens_at
             closes_at: closes_at
+          lifts:
+          - uuid: uuid
+            name: name
+            number: 6
+            lift_type: ""
+            opens_at: opens_at
+            closes_at: closes_at
+          - uuid: uuid
+            name: name
+            number: 6
+            lift_type: ""
+            opens_at: opens_at
+            closes_at: closes_at
         - date: 2000-01-23
           day_of_week: ""
           is_open: true
@@ -4529,6 +4984,19 @@ components:
           - uuid: uuid
             name: name
             category: ""
+            opens_at: opens_at
+            closes_at: closes_at
+          lifts:
+          - uuid: uuid
+            name: name
+            number: 6
+            lift_type: ""
+            opens_at: opens_at
+            closes_at: closes_at
+          - uuid: uuid
+            name: name
+            number: 6
+            lift_type: ""
             opens_at: opens_at
             closes_at: closes_at
         amenity_schedules:
@@ -4561,6 +5029,61 @@ components:
         - uuid: uuid
           name: name
           category: ""
+          schedules:
+          - days_string: days_string
+            days_of_week:
+            - Sunday
+            - Sunday
+            time_string: time_string
+            opens_at: opens_at
+            closes_at: closes_at
+            in_effect: true
+            effective_string: effective_string
+            effective_from: 2000-01-23
+            effective_to: 2000-01-23
+          - days_string: days_string
+            days_of_week:
+            - Sunday
+            - Sunday
+            time_string: time_string
+            opens_at: opens_at
+            closes_at: closes_at
+            in_effect: true
+            effective_string: effective_string
+            effective_from: 2000-01-23
+            effective_to: 2000-01-23
+        lift_schedules:
+        - uuid: uuid
+          name: name
+          number: 3
+          lift_type: ""
+          schedules:
+          - days_string: days_string
+            days_of_week:
+            - Sunday
+            - Sunday
+            time_string: time_string
+            opens_at: opens_at
+            closes_at: closes_at
+            in_effect: true
+            effective_string: effective_string
+            effective_from: 2000-01-23
+            effective_to: 2000-01-23
+          - days_string: days_string
+            days_of_week:
+            - Sunday
+            - Sunday
+            time_string: time_string
+            opens_at: opens_at
+            closes_at: closes_at
+            in_effect: true
+            effective_string: effective_string
+            effective_from: 2000-01-23
+            effective_to: 2000-01-23
+        - uuid: uuid
+          name: name
+          number: 3
+          lift_type: ""
           schedules:
           - days_string: days_string
             days_of_week:
@@ -4607,6 +5130,14 @@ components:
             hours are configured.
           items:
             $ref: "#/components/schemas/AmenitySchedule"
+          type: array
+          default: null
+        lift_schedules:
+          description: |-
+            Per-lift operating schedules, in lift number order. Only included when
+             lift hours are configured.
+          items:
+            $ref: "#/components/schemas/LiftSchedule"
           type: array
           default: null
       required:
@@ -4721,6 +5252,19 @@ components:
           category: ""
           opens_at: opens_at
           closes_at: closes_at
+        lifts:
+        - uuid: uuid
+          name: name
+          number: 6
+          lift_type: ""
+          opens_at: opens_at
+          closes_at: closes_at
+        - uuid: uuid
+          name: name
+          number: 6
+          lift_type: ""
+          opens_at: opens_at
+          closes_at: closes_at
       properties:
         date:
           description: Calendar date (YYYY-MM-DD).
@@ -4757,6 +5301,13 @@ components:
             hours are configured.
           items:
             $ref: "#/components/schemas/AmenityCalendarEntry"
+          type: array
+          default: null
+        lifts:
+          description: Per-lift hours for this day. Only included when lift hours
+            are configured.
+          items:
+            $ref: "#/components/schemas/LiftCalendarEntry"
           type: array
           default: null
       required:
@@ -4825,6 +5376,48 @@ components:
       - retail
       - other
       type: string
+    LiftCalendarEntry:
+      description: "Lift entry within a CalendarDay, showing per-lift hours for a\
+        \ specific date."
+      example:
+        uuid: uuid
+        name: name
+        number: 6
+        lift_type: ""
+        opens_at: opens_at
+        closes_at: closes_at
+      properties:
+        uuid:
+          description: Lift UUID.
+          type: string
+        name:
+          description: Lift name.
+          type: string
+        number:
+          description: Optional lift number.
+          format: int32
+          nullable: true
+          type: integer
+        lift_type:
+          allOf:
+          - $ref: "#/components/schemas/LiftType"
+          description: Type of lift.
+        opens_at:
+          description: |-
+            Opening time in 24-hour format (HH:MM), in resort's local timezone.
+             `null` if this lift is closed on this day.
+          nullable: true
+          type: string
+        closes_at:
+          description: |-
+            Closing time in 24-hour format (HH:MM), in resort's local timezone.
+             `null` if this lift is closed on this day.
+          nullable: true
+          type: string
+      required:
+      - lift_type
+      - name
+      - uuid
     AmenitySchedule:
       description: Amenity schedule for the OperatingHours response
       example:
@@ -4873,6 +5466,63 @@ components:
           default: null
       required:
       - category
+      - name
+      - schedules
+      - uuid
+    LiftSchedule:
+      description: Lift schedule for the OperatingHours response
+      example:
+        uuid: uuid
+        name: name
+        number: 3
+        lift_type: ""
+        schedules:
+        - days_string: days_string
+          days_of_week:
+          - Sunday
+          - Sunday
+          time_string: time_string
+          opens_at: opens_at
+          closes_at: closes_at
+          in_effect: true
+          effective_string: effective_string
+          effective_from: 2000-01-23
+          effective_to: 2000-01-23
+        - days_string: days_string
+          days_of_week:
+          - Sunday
+          - Sunday
+          time_string: time_string
+          opens_at: opens_at
+          closes_at: closes_at
+          in_effect: true
+          effective_string: effective_string
+          effective_from: 2000-01-23
+          effective_to: 2000-01-23
+      properties:
+        uuid:
+          description: Lift UUID
+          type: string
+        name:
+          description: Lift name
+          type: string
+        number:
+          description: Optional lift number.
+          format: int32
+          nullable: true
+          type: integer
+        lift_type:
+          allOf:
+          - $ref: "#/components/schemas/LiftType"
+          description: Type of lift.
+        schedules:
+          description: Operating schedules for this lift
+          items:
+            $ref: "#/components/schemas/Schedule"
+          type: array
+          default: null
+      required:
+      - lift_type
       - name
       - schedules
       - uuid
@@ -5551,6 +6201,7 @@ components:
         slug: slug
         category: ""
         website: website
+        booking_url: booking_url
         status: ""
         has_operating_hours: true
         opens_at: opens_at
@@ -5578,11 +6229,21 @@ components:
           effective_string: effective_string
           effective_from: 2000-01-23
           effective_to: 2000-01-23
+        logo_url: logo_url
         images:
         - url: url
           thumb_hash: thumb_hash
         - url: url
           thumb_hash: thumb_hash
+        menus:
+        - uuid: uuid
+          name: name
+          kind: ""
+          pdf_url: pdf_url
+        - uuid: uuid
+          name: name
+          kind: ""
+          pdf_url: pdf_url
       properties:
         description:
           description: Description of the amenity.
@@ -5602,6 +6263,17 @@ components:
           description: "Category classification (e.g. restaurant, lodge, ski_school)."
         website:
           description: "Website URL for the amenity, if available."
+          type: string
+        booking_url:
+          description: |-
+            Booking URL for the amenity, empty if it has none. Either a plain link
+             to open as it is, or, for booking a stay, a template in Google Hotel
+             Ads' variables to fill with the guest's choices: the check-in date as
+             `(CHECKINYEAR)`, `(CHECKINMONTH)` and `(CHECKINDAY)` (zero-padded),
+             with `(LENGTH)` (nights) or the check-out date as `(CHECKOUTYEAR)`,
+             `(CHECKOUTMONTH)` and `(CHECKOUTDAY)`. It may also take the guests,
+             `(NUM-ADULTS)` and `(NUM-CHILDREN)` or `(NUM-GUESTS)`, and the
+             two-letter language, `(USER-LANGUAGE)`. Ask only for what it uses.
           type: string
         status:
           allOf:
@@ -5633,6 +6305,12 @@ components:
             $ref: "#/components/schemas/Schedule"
           type: array
           default: null
+        logo_url:
+          description: |-
+            Full public URL to the amenity's logo image (a PNG, separate from its
+             images). `null` if no logo is set.
+          nullable: true
+          type: string
         images:
           default: []
           description: |-
@@ -5641,7 +6319,16 @@ components:
           items:
             $ref: "#/components/schemas/EntityImage"
           type: array
+        menus:
+          default: []
+          description: |-
+            The amenity's published menus that are in season, in order. Empty when
+             it has none. The full menus are at `GET /api/v1/report/amenities/menus`.
+          items:
+            $ref: "#/components/schemas/AmenityMenuSummary"
+          type: array
       required:
+      - booking_url
       - category
       - description
       - has_operating_hours
@@ -5659,6 +6346,544 @@ components:
       - on_hold
       - unknown
       type: string
+    AmenityMenuSummary:
+      description: "One of an amenity's menus, as the amenity list shows it."
+      example:
+        uuid: uuid
+        name: name
+        kind: ""
+        pdf_url: pdf_url
+      properties:
+        uuid:
+          description: "The menu's uuid, as in `GET /api/v1/report/amenities/menus`."
+          type: string
+        name:
+          description: |-
+            The menu's name in the language that best matches the request's
+             `Accept-Language` (chosen as for the full menu).
+          type: string
+        kind:
+          allOf:
+          - $ref: "#/components/schemas/MenuKind"
+          description: '`structured` (sections of items) or `pdf`.'
+        pdf_url:
+          description: |-
+            A PDF menu's file, in the served language or else the menu's primary
+             language. `null` for a structured menu, or a PDF menu with no file yet.
+          nullable: true
+          type: string
+      required:
+      - kind
+      - name
+      - uuid
+    MenuKind:
+      description: |-
+        What a menu holds. Fixed when the menu is made.
+
+         - `structured`: sections of items, edited in MtnManager.
+         - `pdf`: an uploaded PDF in each of the menu's languages.
+      enum:
+      - structured
+      - pdf
+      type: string
+    MenusResponse:
+      description: |-
+        The resort's published menus that are in season, by amenity (in the
+         amenities' order) then each amenity's own menu order.
+      items:
+        $ref: "#/components/schemas/Menu"
+      type: array
+      default: null
+    Menu:
+      description: |-
+        One of an amenity's menus, in the language that best matches the request's
+         `Accept-Language`.
+      example:
+        description: description
+        uuid: uuid
+        amenity_uuid: amenity_uuid
+        amenity_slug: amenity_slug
+        amenity_name: amenity_name
+        kind: ""
+        language: ""
+        languages:
+        - en
+        - en
+        name: name
+        currency: currency
+        availability:
+        - days:
+          - 20
+          - 20
+          start: start
+          end: end
+        - days:
+          - 20
+          - 20
+          start: start
+          end: end
+        valid_from: valid_from
+        valid_until: valid_until
+        sections:
+        - description: description
+          uuid: uuid
+          name: name
+          items:
+          - description: description
+            uuid: uuid
+            name: name
+            price: 6
+            variants:
+            - label: label
+              price: 1
+            - label: label
+              price: 1
+            dietary:
+            - vegetarian
+            - vegetarian
+            dietary_options:
+            - null
+            - null
+            allergens:
+            - gluten
+            - gluten
+            labels:
+            - labels
+            - labels
+            image_url: image_url
+            featured: true
+            sold_out: true
+          - description: description
+            uuid: uuid
+            name: name
+            price: 6
+            variants:
+            - label: label
+              price: 1
+            - label: label
+              price: 1
+            dietary:
+            - vegetarian
+            - vegetarian
+            dietary_options:
+            - null
+            - null
+            allergens:
+            - gluten
+            - gluten
+            labels:
+            - labels
+            - labels
+            image_url: image_url
+            featured: true
+            sold_out: true
+        - description: description
+          uuid: uuid
+          name: name
+          items:
+          - description: description
+            uuid: uuid
+            name: name
+            price: 6
+            variants:
+            - label: label
+              price: 1
+            - label: label
+              price: 1
+            dietary:
+            - vegetarian
+            - vegetarian
+            dietary_options:
+            - null
+            - null
+            allergens:
+            - gluten
+            - gluten
+            labels:
+            - labels
+            - labels
+            image_url: image_url
+            featured: true
+            sold_out: true
+          - description: description
+            uuid: uuid
+            name: name
+            price: 6
+            variants:
+            - label: label
+              price: 1
+            - label: label
+              price: 1
+            dietary:
+            - vegetarian
+            - vegetarian
+            dietary_options:
+            - null
+            - null
+            allergens:
+            - gluten
+            - gluten
+            labels:
+            - labels
+            - labels
+            image_url: image_url
+            featured: true
+            sold_out: true
+        pdf: ""
+      properties:
+        description:
+          type: string
+        uuid:
+          type: string
+        amenity_uuid:
+          description: The amenity serving the menu.
+          type: string
+        amenity_slug:
+          type: string
+        amenity_name:
+          type: string
+        kind:
+          allOf:
+          - $ref: "#/components/schemas/MenuKind"
+          description: '`structured` (sections of items) or `pdf` (see `pdf`).'
+        language:
+          allOf:
+          - $ref: "#/components/schemas/Language"
+          description: |-
+            The language the menu is served in: the best match for the request's
+             `Accept-Language` among the menu's languages, else the resort's
+             default language, else the menu's primary language. A field not
+             translated into it is given in the primary language.
+        languages:
+          description: "Every language the menu is written in, primary first."
+          items:
+            $ref: "#/components/schemas/Language"
+          type: array
+          default: null
+        name:
+          type: string
+        currency:
+          description: ISO 4217 code the prices are in.
+          type: string
+        availability:
+          description: |-
+            When the menu is served, in the resort's timezone; empty for whenever
+             the amenity is open. Days are 0-6 where 0 is Sunday; an `end` before
+             its `start` runs past midnight.
+          items:
+            $ref: "#/components/schemas/MenuAvailability"
+          type: array
+          default: null
+        valid_from:
+          description: "First day of the menu's season (`YYYY-MM-DD`), if it has one."
+          nullable: true
+          type: string
+        valid_until:
+          description: "Last day of the menu's season (`YYYY-MM-DD`), if it has one."
+          nullable: true
+          type: string
+        sections:
+          description: "A structured menu's sections, in order. Empty for a PDF menu."
+          items:
+            $ref: "#/components/schemas/MenuSection"
+          type: array
+          default: null
+        pdf:
+          allOf:
+          - $ref: "#/components/schemas/MenuPdf"
+          description: |-
+            A PDF menu's file. `null` for a structured menu, or a PDF menu with no
+             file uploaded yet.
+          nullable: true
+      required:
+      - amenity_name
+      - amenity_slug
+      - amenity_uuid
+      - availability
+      - currency
+      - description
+      - kind
+      - language
+      - languages
+      - name
+      - sections
+      - uuid
+    MenuAvailability:
+      description: |-
+        A window of the week the menu is served in. Shown to guests as is; the
+         API doesn't work out whether a menu is being served right now, so
+         responses don't expire at window boundaries.
+      example:
+        days:
+        - 20
+        - 20
+        start: start
+        end: end
+      properties:
+        days:
+          description: |-
+            Days the window starts on, 0-6 where 0 is Sunday (as in operating
+             hours).
+          items:
+            format: uint8
+            maximum: 255
+            minimum: 0
+            type: integer
+          type: array
+          default: null
+        start:
+          description: "Start time, `HH:MM`, in the resort's timezone."
+          type: string
+        end:
+          description: |-
+            End time, `HH:MM`, in the resort's timezone. Earlier than `start` for
+             a window that runs past midnight (16:00 to 01:00).
+          type: string
+      required:
+      - days
+      - end
+      - start
+    MenuSection:
+      description: "A section of a menu (\"Starters\", \"Hot drinks\"), with its items\
+        \ in order."
+      example:
+        description: description
+        uuid: uuid
+        name: name
+        items:
+        - description: description
+          uuid: uuid
+          name: name
+          price: 6
+          variants:
+          - label: label
+            price: 1
+          - label: label
+            price: 1
+          dietary:
+          - vegetarian
+          - vegetarian
+          dietary_options:
+          - null
+          - null
+          allergens:
+          - gluten
+          - gluten
+          labels:
+          - labels
+          - labels
+          image_url: image_url
+          featured: true
+          sold_out: true
+        - description: description
+          uuid: uuid
+          name: name
+          price: 6
+          variants:
+          - label: label
+            price: 1
+          - label: label
+            price: 1
+          dietary:
+          - vegetarian
+          - vegetarian
+          dietary_options:
+          - null
+          - null
+          allergens:
+          - gluten
+          - gluten
+          labels:
+          - labels
+          - labels
+          image_url: image_url
+          featured: true
+          sold_out: true
+      properties:
+        description:
+          type: string
+        uuid:
+          type: string
+        name:
+          description: May be empty for a menu of one unnamed section.
+          type: string
+        items:
+          items:
+            $ref: "#/components/schemas/MenuItem"
+          type: array
+          default: null
+      required:
+      - description
+      - items
+      - name
+      - uuid
+    MenuItem:
+      description: One item on a menu.
+      example:
+        description: description
+        uuid: uuid
+        name: name
+        price: 6
+        variants:
+        - label: label
+          price: 1
+        - label: label
+          price: 1
+        dietary:
+        - vegetarian
+        - vegetarian
+        dietary_options:
+        - null
+        - null
+        allergens:
+        - gluten
+        - gluten
+        labels:
+        - labels
+        - labels
+        image_url: image_url
+        featured: true
+        sold_out: true
+      properties:
+        description:
+          type: string
+        uuid:
+          type: string
+        name:
+          type: string
+        price:
+          description: |-
+            Price in the currency's smallest unit (cents for USD). `null` for an
+             item without one ("market price", or priced only by its variants).
+          format: int64
+          nullable: true
+          type: integer
+        variants:
+          description: Prices by size or measure.
+          items:
+            $ref: "#/components/schemas/MenuPriceVariant"
+          type: array
+          default: null
+        dietary:
+          description: "What the item is (vegetarian, gluten-free, …)."
+          items:
+            $ref: "#/components/schemas/DietaryTag"
+          type: array
+          default: null
+        dietary_options:
+          description: |-
+            What the item can be made on request ("vegetarian option"). Never
+             repeats a tag in `dietary`.
+          items:
+            $ref: "#/components/schemas/DietaryTag"
+          type: array
+          default: null
+        allergens:
+          description: "Allergens the item contains: the 14 the EU requires to be\
+            \ declared."
+          items:
+            $ref: "#/components/schemas/Allergen"
+          type: array
+          default: null
+        labels:
+          description: "Free-form badges (\"Local\", \"New\"), in the served language."
+          items:
+            type: string
+          type: array
+          default: null
+        image_url:
+          description: "Full public URL of the item's photo, if it has one."
+          nullable: true
+          type: string
+        featured:
+          description: Highlighted on the menu (a house special).
+          type: boolean
+        sold_out:
+          description: Not available right now.
+          type: boolean
+      required:
+      - allergens
+      - description
+      - dietary
+      - dietary_options
+      - featured
+      - labels
+      - name
+      - sold_out
+      - uuid
+      - variants
+    MenuPriceVariant:
+      description: One price of an item served in several sizes or measures.
+      example:
+        label: label
+        price: 1
+      properties:
+        label:
+          description: "The variant's label (\"Glass\", \"Bottle\")."
+          type: string
+        price:
+          description: Price in the currency's smallest unit (cents for USD).
+          format: int64
+          type: integer
+      required:
+      - label
+      - price
+    DietaryTag:
+      description: A dietary property of a menu item.
+      enum:
+      - vegetarian
+      - vegan
+      - gluten_free
+      - dairy_free
+      - nut_free
+      - halal
+      - kosher
+      - spicy
+      type: string
+    Allergen:
+      description: |-
+        An allergen a menu item contains: the 14 the EU requires food businesses to
+         declare (Regulation 1169/2011, Annex II). `gluten` is cereals containing
+         gluten; `sulphites` is sulphur dioxide and sulphites.
+      enum:
+      - gluten
+      - crustaceans
+      - eggs
+      - fish
+      - peanuts
+      - soybeans
+      - milk
+      - tree_nuts
+      - celery
+      - mustard
+      - sesame
+      - sulphites
+      - lupin
+      - molluscs
+      type: string
+    MenuPdf:
+      description: A PDF menu's file.
+      properties:
+        url:
+          description: Full public URL of the PDF.
+          type: string
+        file_name:
+          type: string
+        file_size:
+          description: Size in bytes.
+          format: int64
+          type: integer
+        language:
+          allOf:
+          - $ref: "#/components/schemas/Language"
+          description: |-
+            The language the PDF is in: the served language, or the menu's
+             primary language when it has no PDF in that one.
+      required:
+      - file_name
+      - file_size
+      - language
+      - url
     TrailMapsResponse:
       description: List of trail maps.
       items:
@@ -6109,6 +7334,221 @@ components:
       - title
       - url
       - uuid
+      x-internal: true
+    AppContent:
+      description: |-
+        The resort's website news and upcoming events, from its MtnCMS site, for
+         the app to show natively. Empty lists, with no `site_url`, when the resort
+         has no MtnCMS site (or its site doesn't serve an app feed yet).
+      properties:
+        site_url:
+          description: "The resort's website, when it has an MtnCMS site that answered."
+          nullable: true
+          type: string
+        language:
+          description: |-
+            The language the content is in (e.g. `en`): the best of the site's
+             languages for `Accept-Language`.
+          nullable: true
+          type: string
+        timezone:
+          description: "The resort's IANA time zone, to show the times in."
+          nullable: true
+          type: string
+        news:
+          description: Newest first.
+          items:
+            $ref: "#/components/schemas/AppNewsArticle"
+          type: array
+          default: null
+        events:
+          description: "Upcoming events, soonest first, each at its next date."
+          items:
+            $ref: "#/components/schemas/AppEvent"
+          type: array
+          default: null
+      required:
+      - events
+      - news
+      x-internal: true
+    AppNewsArticle:
+      description: A news article from the resort's website.
+      properties:
+        title:
+          type: string
+        id:
+          description: "The site's id for the article: stable, unique among its news."
+          type: string
+        url:
+          description: The article's page on the website.
+          type: string
+        published_at:
+          type: string
+        updated_at:
+          nullable: true
+          type: string
+        author:
+          nullable: true
+          type: string
+        excerpt:
+          nullable: true
+          type: string
+        image:
+          allOf:
+          - $ref: "#/components/schemas/AppContentImage"
+          nullable: true
+        body_markdown:
+          description: |-
+            The article's text as Markdown: CommonMark plus GFM `~~strikethrough~~`,
+             with paragraphs, hard line breaks, headings from `##`, bold, italic,
+             strikethrough, inline code, quotes, lists, links, images and rules, and
+             absolute URLs. It has no raw HTML, its links are `https`, `http`,
+             `mailto` or `tel` and its images `https` or `http`: what the site sends
+             otherwise is removed here.
+          type: string
+      required:
+      - body_markdown
+      - id
+      - published_at
+      - title
+      - url
+      x-internal: true
+    AppContentImage:
+      description: An image from the resort's website.
+      properties:
+        url:
+          type: string
+        alt:
+          nullable: true
+          type: string
+        width:
+          format: uint32
+          minimum: 0
+          nullable: true
+          type: integer
+        height:
+          format: uint32
+          minimum: 0
+          nullable: true
+          type: integer
+        variants:
+          description: "Smaller copies, narrowest first, for screens that need less."
+          items:
+            $ref: "#/components/schemas/AppContentImageVariant"
+          type: array
+          default: null
+      required:
+      - url
+      - variants
+      x-internal: true
+    AppContentImageVariant:
+      properties:
+        url:
+          type: string
+        width:
+          format: uint32
+          minimum: 0
+          type: integer
+        height:
+          format: uint32
+          minimum: 0
+          nullable: true
+          type: integer
+      required:
+      - url
+      - width
+      x-internal: true
+    AppEvent:
+      description: An upcoming event from the resort's website.
+      properties:
+        title:
+          type: string
+        id:
+          description: "The site's id for the event: stable, unique among its events."
+          type: string
+        url:
+          description: The event's page on the website.
+          type: string
+        updated_at:
+          nullable: true
+          type: string
+        category:
+          description: |-
+            `competition`, `music`, `family`, `clinic`, `food`, `community`,
+             `promotion` or `other`; a newer site may send others.
+          nullable: true
+          type: string
+        all_day:
+          description: "Whether it lasts the whole day (or days): show dates, not\
+            \ times."
+          type: boolean
+        repeats:
+          description: Whether it repeats (weekly or monthly); `dates` lists the next
+            ones.
+          type: boolean
+        starts_at:
+          description: "Its next date: `dates[0]`."
+          type: string
+        ends_at:
+          nullable: true
+          type: string
+        dates:
+          description: "Its upcoming dates, soonest first; one for an event that doesn't\
+            \ repeat."
+          items:
+            $ref: "#/components/schemas/AppEventDate"
+          type: array
+          default: null
+        location:
+          nullable: true
+          type: string
+        summary:
+          nullable: true
+          type: string
+        image:
+          allOf:
+          - $ref: "#/components/schemas/AppContentImage"
+          nullable: true
+        link:
+          allOf:
+          - $ref: "#/components/schemas/AppContentLink"
+          description: "The event's call to action (sign up, tickets…), when it has\
+            \ one."
+          nullable: true
+        body_markdown:
+          description: "The event's text, as `AppNewsArticle.body_markdown`."
+          type: string
+      required:
+      - all_day
+      - body_markdown
+      - dates
+      - id
+      - repeats
+      - starts_at
+      - title
+      - url
+      x-internal: true
+    AppEventDate:
+      description: One date of an event.
+      properties:
+        starts_at:
+          type: string
+        ends_at:
+          nullable: true
+          type: string
+      required:
+      - starts_at
+      x-internal: true
+    AppContentLink:
+      description: A labelled link.
+      properties:
+        label:
+          type: string
+        url:
+          type: string
+      required:
+      - label
+      - url
       x-internal: true
     TrailMapElement_oneOf:
       properties:

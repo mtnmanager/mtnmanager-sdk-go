@@ -29,6 +29,7 @@ Class | Method | HTTP request | Description
 *MtnManagerAPI* | [**GetFullReport**](docs/MtnManagerAPI.md#getfullreport) | **Get** /api/v1/report | Get full report
 *MtnManagerAPI* | [**GetHours**](docs/MtnManagerAPI.md#gethours) | **Get** /api/v1/report/hours | Get operating hours
 *MtnManagerAPI* | [**GetLifts**](docs/MtnManagerAPI.md#getlifts) | **Get** /api/v1/report/lifts | Get lifts
+*MtnManagerAPI* | [**GetMenus**](docs/MtnManagerAPI.md#getmenus) | **Get** /api/v1/report/amenities/menus | Get menus
 *MtnManagerAPI* | [**GetOverview**](docs/MtnManagerAPI.md#getoverview) | **Get** /api/v1/report/overview | Get overview
 *MtnManagerAPI* | [**GetParkingLots**](docs/MtnManagerAPI.md#getparkinglots) | **Get** /api/v1/report/parking-lots | Get parking lots
 *MtnManagerAPI* | [**GetRuns**](docs/MtnManagerAPI.md#getruns) | **Get** /api/v1/report/runs | Get runs
@@ -43,9 +44,11 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [Allergen](docs/Allergen.md)
  - [Amenity](docs/Amenity.md)
  - [AmenityCalendarEntry](docs/AmenityCalendarEntry.md)
  - [AmenityCategory](docs/AmenityCategory.md)
+ - [AmenityMenuSummary](docs/AmenityMenuSummary.md)
  - [AmenitySchedule](docs/AmenitySchedule.md)
  - [AmenityStatus](docs/AmenityStatus.md)
  - [AppConfig](docs/AppConfig.md)
@@ -58,6 +61,7 @@ Class | Method | HTTP request | Description
  - [DailyForecastImperial](docs/DailyForecastImperial.md)
  - [DailyForecastMetric](docs/DailyForecastMetric.md)
  - [DayOfWeek](docs/DayOfWeek.md)
+ - [DietaryTag](docs/DietaryTag.md)
  - [EntityImage](docs/EntityImage.md)
  - [FeatureSize](docs/FeatureSize.md)
  - [FeatureType](docs/FeatureType.md)
@@ -71,10 +75,19 @@ Class | Method | HTTP request | Description
  - [LabelOffset](docs/LabelOffset.md)
  - [Language](docs/Language.md)
  - [Lift](docs/Lift.md)
+ - [LiftCalendarEntry](docs/LiftCalendarEntry.md)
+ - [LiftSchedule](docs/LiftSchedule.md)
  - [LiftStatus](docs/LiftStatus.md)
  - [LiftType](docs/LiftType.md)
  - [LinkedLift](docs/LinkedLift.md)
  - [MarkerIcon](docs/MarkerIcon.md)
+ - [Menu](docs/Menu.md)
+ - [MenuAvailability](docs/MenuAvailability.md)
+ - [MenuItem](docs/MenuItem.md)
+ - [MenuKind](docs/MenuKind.md)
+ - [MenuPdf](docs/MenuPdf.md)
+ - [MenuPriceVariant](docs/MenuPriceVariant.md)
+ - [MenuSection](docs/MenuSection.md)
  - [OperatingHours](docs/OperatingHours.md)
  - [Overview](docs/Overview.md)
  - [OverviewLifts](docs/OverviewLifts.md)

@@ -10,18 +10,21 @@ Name | Type | Description | Notes
 **Slug** | **string** | URL-friendly name of the amenity. | 
 **Category** | [**AmenityCategory**](AmenityCategory.md) | Category classification (e.g. restaurant, lodge, ski_school). | 
 **Website** | **string** | Website URL for the amenity, if available. | 
+**BookingUrl** | **string** | Booking URL for the amenity, empty if it has none. Either a plain link  to open as it is, or, for booking a stay, a template in Google Hotel  Ads&#39; variables to fill with the guest&#39;s choices: the check-in date as  &#x60;(CHECKINYEAR)&#x60;, &#x60;(CHECKINMONTH)&#x60; and &#x60;(CHECKINDAY)&#x60; (zero-padded),  with &#x60;(LENGTH)&#x60; (nights) or the check-out date as &#x60;(CHECKOUTYEAR)&#x60;,  &#x60;(CHECKOUTMONTH)&#x60; and &#x60;(CHECKOUTDAY)&#x60;. It may also take the guests,  &#x60;(NUM-ADULTS)&#x60; and &#x60;(NUM-CHILDREN)&#x60; or &#x60;(NUM-GUESTS)&#x60;, and the  two-letter language, &#x60;(USER-LANGUAGE)&#x60;. Ask only for what it uses. | 
 **Status** | [**AmenityStatus**](AmenityStatus.md) | Current operational status (open, closed, on_hold, or unknown). Always  &#x60;unknown&#x60; when the resort doesn&#39;t track amenity status, or this amenity  doesn&#39;t report one. | 
 **HasOperatingHours** | **bool** | Whether this amenity reports operating hours. When false, clients should  not expect &#x60;opens_at&#x60;, &#x60;closes_at&#x60;, or &#x60;schedules&#x60; to ever be populated. | 
 **OpensAt** | Pointer to **NullableString** | Today&#39;s scheduled opening time in 24-hour format (HH:MM), in resort&#39;s local timezone. | [optional] 
 **ClosesAt** | Pointer to **NullableString** | Today&#39;s scheduled closing time in 24-hour format (HH:MM), in resort&#39;s local timezone. | [optional] 
 **Schedules** | [**[]Schedule**](Schedule.md) | Recurring operating schedules for this amenity (e.g. \&quot;Saturday &amp; Sunday,  9:00 a.m. to 4:00 p.m.\&quot;), with both human-readable and structured fields. | 
+**LogoUrl** | Pointer to **NullableString** | Full public URL to the amenity&#39;s logo image (a PNG, separate from its  images). &#x60;null&#x60; if no logo is set. | [optional] 
 **Images** | Pointer to [**[]EntityImage**](EntityImage.md) | Images attached to this amenity, ordered for display. Each includes a  ThumbHash for rendering a blurred placeholder while the image loads. | [optional] [default to {}]
+**Menus** | Pointer to [**[]AmenityMenuSummary**](AmenityMenuSummary.md) | The amenity&#39;s published menus that are in season, in order. Empty when  it has none. The full menus are at &#x60;GET /api/v1/report/amenities/menus&#x60;. | [optional] [default to {}]
 
 ## Methods
 
 ### NewAmenity
 
-`func NewAmenity(description string, uuid string, name string, slug string, category AmenityCategory, website string, status AmenityStatus, hasOperatingHours bool, schedules []Schedule, ) *Amenity`
+`func NewAmenity(description string, uuid string, name string, slug string, category AmenityCategory, website string, bookingUrl string, status AmenityStatus, hasOperatingHours bool, schedules []Schedule, ) *Amenity`
 
 NewAmenity instantiates a new Amenity object
 This constructor will assign default values to properties that have it defined,
@@ -156,6 +159,26 @@ and a boolean to check if the value has been set.
 SetWebsite sets Website field to given value.
 
 
+### GetBookingUrl
+
+`func (o *Amenity) GetBookingUrl() string`
+
+GetBookingUrl returns the BookingUrl field if non-nil, zero value otherwise.
+
+### GetBookingUrlOk
+
+`func (o *Amenity) GetBookingUrlOk() (*string, bool)`
+
+GetBookingUrlOk returns a tuple with the BookingUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBookingUrl
+
+`func (o *Amenity) SetBookingUrl(v string)`
+
+SetBookingUrl sets BookingUrl field to given value.
+
+
 ### GetStatus
 
 `func (o *Amenity) GetStatus() AmenityStatus`
@@ -286,6 +309,41 @@ and a boolean to check if the value has been set.
 SetSchedules sets Schedules field to given value.
 
 
+### GetLogoUrl
+
+`func (o *Amenity) GetLogoUrl() string`
+
+GetLogoUrl returns the LogoUrl field if non-nil, zero value otherwise.
+
+### GetLogoUrlOk
+
+`func (o *Amenity) GetLogoUrlOk() (*string, bool)`
+
+GetLogoUrlOk returns a tuple with the LogoUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLogoUrl
+
+`func (o *Amenity) SetLogoUrl(v string)`
+
+SetLogoUrl sets LogoUrl field to given value.
+
+### HasLogoUrl
+
+`func (o *Amenity) HasLogoUrl() bool`
+
+HasLogoUrl returns a boolean if a field has been set.
+
+### SetLogoUrlNil
+
+`func (o *Amenity) SetLogoUrlNil(b bool)`
+
+ SetLogoUrlNil sets the value for LogoUrl to be an explicit nil
+
+### UnsetLogoUrl
+`func (o *Amenity) UnsetLogoUrl()`
+
+UnsetLogoUrl ensures that no value is present for LogoUrl, not even an explicit nil
 ### GetImages
 
 `func (o *Amenity) GetImages() []EntityImage`
@@ -310,6 +368,31 @@ SetImages sets Images field to given value.
 `func (o *Amenity) HasImages() bool`
 
 HasImages returns a boolean if a field has been set.
+
+### GetMenus
+
+`func (o *Amenity) GetMenus() []AmenityMenuSummary`
+
+GetMenus returns the Menus field if non-nil, zero value otherwise.
+
+### GetMenusOk
+
+`func (o *Amenity) GetMenusOk() (*[]AmenityMenuSummary, bool)`
+
+GetMenusOk returns a tuple with the Menus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMenus
+
+`func (o *Amenity) SetMenus(v []AmenityMenuSummary)`
+
+SetMenus sets Menus field to given value.
+
+### HasMenus
+
+`func (o *Amenity) HasMenus() bool`
+
+HasMenus returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

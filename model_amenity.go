@@ -34,6 +34,8 @@ type Amenity struct {
 	Category AmenityCategory `json:"category"`
 	// Website URL for the amenity, if available.
 	Website string `json:"website"`
+	// Booking URL for the amenity, empty if it has none. Either a plain link  to open as it is, or, for booking a stay, a template in Google Hotel  Ads' variables to fill with the guest's choices: the check-in date as  `(CHECKINYEAR)`, `(CHECKINMONTH)` and `(CHECKINDAY)` (zero-padded),  with `(LENGTH)` (nights) or the check-out date as `(CHECKOUTYEAR)`,  `(CHECKOUTMONTH)` and `(CHECKOUTDAY)`. It may also take the guests,  `(NUM-ADULTS)` and `(NUM-CHILDREN)` or `(NUM-GUESTS)`, and the  two-letter language, `(USER-LANGUAGE)`. Ask only for what it uses.
+	BookingUrl string `json:"booking_url"`
 	// Current operational status (open, closed, on_hold, or unknown). Always  `unknown` when the resort doesn't track amenity status, or this amenity  doesn't report one.
 	Status AmenityStatus `json:"status"`
 	// Whether this amenity reports operating hours. When false, clients should  not expect `opens_at`, `closes_at`, or `schedules` to ever be populated.
@@ -44,8 +46,12 @@ type Amenity struct {
 	ClosesAt NullableString `json:"closes_at,omitempty"`
 	// Recurring operating schedules for this amenity (e.g. \"Saturday & Sunday,  9:00 a.m. to 4:00 p.m.\"), with both human-readable and structured fields.
 	Schedules []Schedule `json:"schedules"`
+	// Full public URL to the amenity's logo image (a PNG, separate from its  images). `null` if no logo is set.
+	LogoUrl NullableString `json:"logo_url,omitempty"`
 	// Images attached to this amenity, ordered for display. Each includes a  ThumbHash for rendering a blurred placeholder while the image loads.
 	Images []EntityImage `json:"images,omitempty"`
+	// The amenity's published menus that are in season, in order. Empty when  it has none. The full menus are at `GET /api/v1/report/amenities/menus`.
+	Menus []AmenityMenuSummary `json:"menus,omitempty"`
 }
 
 type _Amenity Amenity
@@ -54,7 +60,7 @@ type _Amenity Amenity
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAmenity(description string, uuid string, name string, slug string, category AmenityCategory, website string, status AmenityStatus, hasOperatingHours bool, schedules []Schedule) *Amenity {
+func NewAmenity(description string, uuid string, name string, slug string, category AmenityCategory, website string, bookingUrl string, status AmenityStatus, hasOperatingHours bool, schedules []Schedule) *Amenity {
 	this := Amenity{}
 	this.Description = description
 	this.Uuid = uuid
@@ -62,6 +68,7 @@ func NewAmenity(description string, uuid string, name string, slug string, categ
 	this.Slug = slug
 	this.Category = category
 	this.Website = website
+	this.BookingUrl = bookingUrl
 	this.Status = status
 	this.HasOperatingHours = hasOperatingHours
 	this.Schedules = schedules
@@ -220,6 +227,30 @@ func (o *Amenity) SetWebsite(v string) {
 	o.Website = v
 }
 
+// GetBookingUrl returns the BookingUrl field value
+func (o *Amenity) GetBookingUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BookingUrl
+}
+
+// GetBookingUrlOk returns a tuple with the BookingUrl field value
+// and a boolean to check if the value has been set.
+func (o *Amenity) GetBookingUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.BookingUrl, true
+}
+
+// SetBookingUrl sets field value
+func (o *Amenity) SetBookingUrl(v string) {
+	o.BookingUrl = v
+}
+
 // GetStatus returns the Status field value
 func (o *Amenity) GetStatus() AmenityStatus {
 	if o == nil {
@@ -376,6 +407,48 @@ func (o *Amenity) SetSchedules(v []Schedule) {
 	o.Schedules = v
 }
 
+// GetLogoUrl returns the LogoUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Amenity) GetLogoUrl() string {
+	if o == nil || IsNil(o.LogoUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LogoUrl.Get()
+}
+
+// GetLogoUrlOk returns a tuple with the LogoUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Amenity) GetLogoUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LogoUrl.Get(), o.LogoUrl.IsSet()
+}
+
+// HasLogoUrl returns a boolean if a field has been set.
+func (o *Amenity) HasLogoUrl() bool {
+	if o != nil && o.LogoUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLogoUrl gets a reference to the given NullableString and assigns it to the LogoUrl field.
+func (o *Amenity) SetLogoUrl(v string) {
+	o.LogoUrl.Set(&v)
+}
+// SetLogoUrlNil sets the value for LogoUrl to be an explicit nil
+func (o *Amenity) SetLogoUrlNil() {
+	o.LogoUrl.Set(nil)
+}
+
+// UnsetLogoUrl ensures that no value is present for LogoUrl, not even an explicit nil
+func (o *Amenity) UnsetLogoUrl() {
+	o.LogoUrl.Unset()
+}
+
 // GetImages returns the Images field value if set, zero value otherwise.
 func (o *Amenity) GetImages() []EntityImage {
 	if o == nil || IsNil(o.Images) {
@@ -408,6 +481,38 @@ func (o *Amenity) SetImages(v []EntityImage) {
 	o.Images = v
 }
 
+// GetMenus returns the Menus field value if set, zero value otherwise.
+func (o *Amenity) GetMenus() []AmenityMenuSummary {
+	if o == nil || IsNil(o.Menus) {
+		var ret []AmenityMenuSummary
+		return ret
+	}
+	return o.Menus
+}
+
+// GetMenusOk returns a tuple with the Menus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Amenity) GetMenusOk() ([]AmenityMenuSummary, bool) {
+	if o == nil || IsNil(o.Menus) {
+		return nil, false
+	}
+	return o.Menus, true
+}
+
+// HasMenus returns a boolean if a field has been set.
+func (o *Amenity) HasMenus() bool {
+	if o != nil && !IsNil(o.Menus) {
+		return true
+	}
+
+	return false
+}
+
+// SetMenus gets a reference to the given []AmenityMenuSummary and assigns it to the Menus field.
+func (o *Amenity) SetMenus(v []AmenityMenuSummary) {
+	o.Menus = v
+}
+
 func (o Amenity) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -424,6 +529,7 @@ func (o Amenity) ToMap() (map[string]interface{}, error) {
 	toSerialize["slug"] = o.Slug
 	toSerialize["category"] = o.Category
 	toSerialize["website"] = o.Website
+	toSerialize["booking_url"] = o.BookingUrl
 	toSerialize["status"] = o.Status
 	toSerialize["has_operating_hours"] = o.HasOperatingHours
 	if o.OpensAt.IsSet() {
@@ -433,8 +539,14 @@ func (o Amenity) ToMap() (map[string]interface{}, error) {
 		toSerialize["closes_at"] = o.ClosesAt.Get()
 	}
 	toSerialize["schedules"] = o.Schedules
+	if o.LogoUrl.IsSet() {
+		toSerialize["logo_url"] = o.LogoUrl.Get()
+	}
 	if !IsNil(o.Images) {
 		toSerialize["images"] = o.Images
+	}
+	if !IsNil(o.Menus) {
+		toSerialize["menus"] = o.Menus
 	}
 	return toSerialize, nil
 }
@@ -450,6 +562,7 @@ func (o *Amenity) UnmarshalJSON(data []byte) (err error) {
 		"slug",
 		"category",
 		"website",
+		"booking_url",
 		"status",
 		"has_operating_hours",
 		"schedules",
